@@ -1,2 +1,45 @@
 # VoltForge-Apex-12
 A Custom E-scooter with a VCU board that includes safety tools, a buck regulator and anything a scooter needs.
+
+## Why I Built This?
+To Be Honest, I always wanted to make my own e-vehicle. I saw a sumptuous E-scooter on  Youtube From a brand called "Will Mason Scooter". I looked up for some parts and designed everything in my head but my family is not able to support my projects. So Now Im building one for Hack Club , Fully Open-Source So Everyone Can build their own. Also, I wanted to solve a problem: Transportation is slow,expensive and boring. With this E-scooter, You can go fast, have fun and travel with just a 4-hour charge! (Can carry 2 people so i can Get my bro too lol)
+
+## Features
+* A 3000w (3kw) BLDC motor with 3 hall sensors
+* 72v 20ah LiFePO₄ Battery For high power and range
+* ESP32 Controller for Hardware & Software level Controls
+* 2 OLED screens for Dashboard and debugging
+* Custom VCU (Vehicle-Control-Unit) for adding extra features.
+* Later-Added sensors(battery temperature,current viewer etc.) for more features and safer riding
+* OPtimizes and Upgrades a normal controller for more control, giving you More Customization Over the Vehicle.
+* Lighting Ecosystem: Adds addressable LEDs and Control Over every light on the vehicle for a coller, More custom look.
+
+
+## Hardware And Body Design
+The Design Was Inspired From the Luxuriest E-Scooter on the market: MAD MAX Pro X.
+The Custom VCU Board Adds More features to a Normal e-bike controller and gives you more control.
+The body/chassis was designed in Fusion to make it look like a normal E-scooter but better.
+The chassis is made from an old Motorcycle that also uses 12-inch wheels. It was completely redesigned except some mechanical parts(suspension,brakes etc.) And welded.
+
+## Repository Structure
+
+## Custom VCU (PCB & Hardware)
+The VCU board was designed by me With the help of AI. AI was used to understand how The vehicle can be better without making it over-complicated.
+### The VCU board Features
+The board uses a STM32 Devkitc-1 to upgrade The main Controller. Its main Purpose is  Adding more features and giving more Customization over the vehicle to the user.
+Has Brake-Controlling(Regen Braking ON/OFF, Brake sensors threshold value etc.)
+Has Its own Light-Ecosystem that allows you to Control The amount of light and the color of it. You can also add Customs animations and effects such as RBG lights and blinking, fading etc.
+Has its own Voltage Regulator: You supply it with a 72v battery and you get Any type of voltage you need! Includes 12v, 5v, 3.3v and if you need, you can add 24 volts or more. Or even a Phone Charger! The only limit is your creativity Since this is all Open-Source. It also supplies itself with that regulated voltage so no need for an extra battery.
+Adds More securtiy: Constantly checks Hall sensors on the motor to see if the vehicle is moved. If it is, The Horn and Lights Turn on, letting everyone around to know that the vehicle is being stolen. (Can be disabled.) Also adds NFC Lock instead of traditional keys so even straight wiring wont work and only you can open it.
+DashBoard Features: Controls 2 OLED I2C screens to display info about speed, Battery status(temperature, Current pull, Amount of power remaining.) Light status, Sensor status ( Brake lights, hall sensors etc.) More info can be added by editing and reuploading the Code to the ESP32 board.
+
+
+## Schematics
+The Schematics were designed in **Kicad**.
+
+## PCB Design
+The PCB was designed in **Kicad**.
+
+## CAD Design
+The CAD design was made in **Fusion360**
+Uses an Old/broken Motorcycle chassis by cutting and rewelding it in a custom geomtery that fits everything perfectly.
