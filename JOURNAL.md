@@ -10,8 +10,8 @@
 _Time spent: 1.1h_
 
 Today, i spent around 1.1 hours designing some of the CAD of the product. the wheels are done and some of the chassis is made, tho looks like its missing something. will be improved after i make the BOM list and make a clear design. (slowly making everything starting small then improving them.
-*The Time noted on this journal is spent while designing the CAD and making the core build.
-*The CAD is NOT done yet, look at the updates to see if it is done. This is a preview and a test, not the actual build.
+* The Time noted on this journal is spent while designing the CAD and making the core build.
+* The CAD is NOT done yet, look at the updates to see if it is done. This is a preview and a test, not the actual build.
 Lapse Link: https://lapse.hackclub.com/timelapse/tmXmkQgy3R-e
 ![CAD_unfinished-v1_view](Images/CAD_view_v1.png)
 _Timespent:1.1h_
