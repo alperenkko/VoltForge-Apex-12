@@ -10,3 +10,4 @@
 Today, i spent around 1 anda  quarter hours designing some of the CAD of the product. the wheels and a little bit of the body is done, looks like its missing something. will be improved after i get the BOM list and make a clear design. this is the beta, if u want to call it like that :) thats all for today, bye :)
 Lapse Link: https://lapse.hackclub.com/timelapse/tmXmkQgy3R-e
 ![CAD_unfinished-v1_view](Images/CAD_view_v1.png)
+_Time spent : 1.1h_
