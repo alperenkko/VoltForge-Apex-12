@@ -15,3 +15,12 @@ Today, i spent around 1.1 hours designing some of the CAD of the product. the wh
 Lapse Link: https://lapse.hackclub.com/timelapse/tmXmkQgy3R-e
 ![CAD_unfinished-v1_view](Images/CAD_view_v1.png)
 _Timespent:1.1h_
+
+## Journal #2 on the Voltforge Apex 12, the E-Beast with a custom VCU board. 
+_Time Spent: 1.5h_
+Today, On this devlog and lapse, i made:
+* The BOM file
+* found some of the needed components and decided which one to use and shaped my project in my mind for those parts.
+* Researched websites, asked AI about what would i need and what i wouldnt
+Important Info: The BOM.csv File is still missing some things, but they will be added later. Currently about %70 of the list is done.
+The components, amount, price or purpose may change, I dont  sell the product :/
