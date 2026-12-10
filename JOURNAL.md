@@ -25,4 +25,4 @@ Today, On this devlog and lapse, i made:
 * Researched websites, asked AI about what would i need and what i wouldnt
 Important Info: The BOM.csv File is still missing some things, but they will be added later. Currently about %70 of the list is done.
 The components, amount, price or purpose may change, I dont  sell the product :/
- <img src="BOM_Listview_v1.png" alt="Listview in Vs Code" width="400" />   <img src="BOM_view_v1.png" alt="Codeview in VS Code" width="400" />
+ <img src="Images/BOM_Listview_v1.png" alt="Listview in Vs Code" width="400" />   <img src="Images/BOM_view_v1.png" alt="Codeview in VS Code" width="400" />
