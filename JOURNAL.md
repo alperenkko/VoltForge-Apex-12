@@ -17,7 +17,7 @@ Lapse Link: https://lapse.hackclub.com/timelapse/tmXmkQgy3R-e
 _Timespent:1.1h_
 
 ## Journal #3 on the Voltforge Apex 12, the E-Beast with a custom VCU board. 
-_Time Spent: 2.6h_   Total
+_Time Spent: 1.5_   Total
 
 Today, On this devlog and lapse, i made:
 * The BOM file
