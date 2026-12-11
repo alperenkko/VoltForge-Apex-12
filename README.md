@@ -8,7 +8,7 @@ I saw a sumptuous E-scooter on  Youtube From a brand called "Will Mason Scooter"
 * A 3000w (3kw) BLDC motor with 3 hall sensors
 * 72v 20ah LiFePO₄ Battery For high power and range
 * ESP32 Controller for Hardware & Software level Controls
-* 2 OLED screens for Dashboard and debugging
+* 2" TFT SPI screen For Features and dashboard
 * Custom VCU (Vehicle-Control-Unit) for adding extra features.
 * Later-Added sensors(battery temperature,current viewer etc.) for more features and safer riding
 * OPtimizes and Upgrades a normal controller for more control, giving you More Customization Over the Vehicle.
