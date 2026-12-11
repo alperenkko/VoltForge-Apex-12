@@ -16,7 +16,7 @@ Lapse Link: https://lapse.hackclub.com/timelapse/tmXmkQgy3R-e
 ![CAD_unfinished-v1_view](Images/CAD_view_v1.png)
 _Timespent:1.1h_
 
-## Journal #2 on the Voltforge Apex 12, the E-Beast with a custom VCU board. 
+## Journal #3 on the Voltforge Apex 12, the E-Beast with a custom VCU board. 
 _Time Spent: 2.6h_   Total
 
 Today, On this devlog and lapse, i made:
