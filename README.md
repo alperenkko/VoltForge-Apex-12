@@ -1,8 +1,11 @@
+
+**Picture here, dont forget!**
+
 # VoltForge-Apex-12
 A Custom E-scooter with a VCU board that includes safety tools, a buck regulator and anything a scooter needs.
 
 ## Why Im Designing/Building This Project?
-I saw a sumptuous E-scooter on  Youtube From a brand called "Will Mason Scooter". I looked up for some parts and designed everything in my head but my family is not able to support my projects. So Now Im building one for Hack Club , Fully Open-Source So Everyone Can build their own. Also, I wanted to solve a problem: Transportation is slow,expensive and boring. With this E-scooter, You can go fast, have fun and travel with just a 6-hour charge for a full battery. (Can carry 2 people so i can Get my bro too lol)
+I saw a sumptuous E-scooter on  Youtube From a brand called "Will Mason Scooter". I looked up for some parts and designed everything in my head but my family is not able to support my projects. So Now Im building one for Hack Club , Fully Open-Source So Everyone Can build their own. Also, I wanted to solve a problem: Transportation is slow,expensive and boring. With this E-scooter, You can go fast, have fun and travel with just a 6-hour charge for a full battery.
 
 ## Features
 * A 3000w (3kw) BLDC motor with 3 hall sensors
