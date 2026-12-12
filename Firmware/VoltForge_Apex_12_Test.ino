@@ -1,19 +1,15 @@
-
-// ===================== USER SETTINGS ================================
 #define BOARD_ROLE 1        // 1 = display/handlebar, 2 = VCU/main
 #define LINK_TEST_ONLY 0    // 1 = minimal "do the boards talk?" test
 
-// ---- UART link: CROSS TX/RX, share GND -----------------------------
+//UART link: CROSS TX/RX, shared GND
 #define LINK_BAUD      115200
 #define LINK_TX_PIN    17
 #define LINK_RX_PIN    18
 
-// ---- Shared I2C -----------------------------------------------------
+// I2C PINS
 #define I2C_SDA_PIN    8
 #define I2C_SCL_PIN    9
-
-// ---- Display unit pins ----------------------------------------------
-// 2" SPI TFT (ILI9341 class)
+// TFT SCREEN PINS
 #define TFT2_CS_PIN    10
 #define TFT2_DC_PIN    14
 #define TFT2_MOSI_PIN  11
@@ -21,18 +17,17 @@
 #define TFT2_SCK_PIN   12
 #define TFT2_RST_PIN   15
 #define TFT2_BL_PIN    16
-// 1.8" I2C panel
+
 #define OLED_ADDR      0x3C
-// PN532
+// PN532 NFC
 #define PN532_IRQ_PIN  4
 #define PN532_RST_PIN  5
-// Buttons (INPUT_PULLUP, pressed = LOW)
 #define BTN_UP_PIN     6
 #define BTN_DOWN_PIN   7
 #define BTN_MODE_PIN   20
 #define BUZZER_PIN     21
 
-// ---- VCU pins -------------------------------------------------------
+// VCU pins
 #define LED_PIN        2
 #define NUM_LEDS       60
 #define NTC_BAT_PIN    1
@@ -46,14 +41,14 @@
 #define BRAKE_OUT_PIN  44       // brake LIGHT, not motor brake
 #define HORN_OUT_PIN   45
 
-// ---- Calibration -----------------------------------------------------
+// Calibration
 #define WHEEL_CIRCUMFERENCE_M  0.96f   // 12" wheel
 #define PULSES_PER_WHEEL_REV   60.0f   // CALIBRATE this for your motor
 #define BATTERY_CAPACITY_AH    30.0f
 #define PACK_FULL_V            87.6f   // 24S LiFePO4
 #define PACK_EMPTY_V           67.2f
 
-// ---- Timing ----------------------------------------------------------
+// Timing
 #define TELEMETRY_INTERVAL_MS  100
 #define HEARTBEAT_INTERVAL_MS  200
 #define LINK_TIMEOUT_MS        1200
@@ -65,16 +60,6 @@
 #include <Arduino.h>
 #include <Wire.h>
 #include <SPI.h>
-
-// =====================================================================
-// PROTOCOL:  VF,<TYPE>,<f1>,<f2>,...*XX\n
-// XX = XOR of every char between "VF," and "*", uppercase hex.
-//   TEL  VCU->display : seq,speed,volt,current,soc,tBat,tMotor,tCtrl,
-//                       lean,gear,brake,light,alarm,faults
-//   CMD  display->VCU : gear,light,alarm,buzzer
-//   AUTH display->VCU : uidHex,alarm
-//   HB   both ways    : counter
-// =====================================================================
 
 static String vfBuild(const String& type, const String& payload) {
   String core = type + "," + payload;
@@ -103,7 +88,7 @@ static bool vfParse(const String& line, VFFrame& out) {
   uint8_t given = (uint8_t)strtoul(chk.c_str(), nullptr, 16);
   uint8_t calc = 0;
   for (uint16_t i = 0; i < core.length(); i++) calc ^= (uint8_t)core[i];
-  if (given != calc) return false;                 // corrupted -> drop
+  if (given != calc) return false;               
   int comma = core.indexOf(',');
   if (comma < 0) { out.type = core; return true; }
   out.type = core.substring(0, comma);
@@ -189,9 +174,7 @@ static void sendHeartbeat() { link.send("HB", String(txSeq++)); }
 static void noteHeartbeat() { lastPeerHb = millis(); }
 static bool peerAlive() { return (millis() - lastPeerHb) < LINK_TIMEOUT_MS; }
 
-// =====================================================================
 // MODE 0: LINK TEST
-// =====================================================================
 #if LINK_TEST_ONLY
 
 void setup() {
@@ -227,9 +210,7 @@ void loop() {
   }
 }
 
-// =====================================================================
 // ROLE 1: DISPLAY UNIT (handlebar)
-// =====================================================================
 #elif BOARD_ROLE == 1
 
 #include <Adafruit_GFX.h>
@@ -377,10 +358,7 @@ void loop() {
     digitalWrite(BUZZER_PIN, LOW);
   }
 }
-
-// =====================================================================
 // ROLE 2: VCU (main body)
-// =====================================================================
 #else
 
 #include <Adafruit_Sensor.h>
@@ -473,7 +451,7 @@ void setup() {
 
   if (!ina.begin(INA226_ADDR, &Wire)) Serial.println("! INA226 not found");
   else {
-    ina.setShunt(0.001f, 100.0f);   // 1 mOhm shunt on LOW side
+    ina.setShunt(0.001f, 100.0f); 
     socPct = socFromVoltage(ina.getBusVoltage());
   }
   if (!lsm.begin()) Serial.println("! LSM6DS3 not found");
@@ -505,8 +483,6 @@ void loop() {
     }
   }
 
-  // FAIL SAFE: link lost -> legal static lights, alarm off.
-  // Brake light still follows the physical switch.
   if (!peerAlive()) { lightMode = LIGHT_STATIC; alarmArmed = 0; }
 
   brakeNow = (digitalRead(BRAKE_SW_PIN) == LOW);
