@@ -1,33 +1,3 @@
-/*
-  VoltForge Apex 12 - TEST FIRMWARE (single-file Arduino IDE sketch)
-  =================================================================
-
-  TWO BOARDS, ONE FILE. Flash it twice:
-
-    1. Set BOARD_ROLE 1 below -> flash the HANDLEBAR unit.
-    2. Set BOARD_ROLE 2 below -> flash the MAIN/VCU unit.
-
-  Board:  Tools > Board > esp32 > "ESP32S3 Dev Module"
-          Flash Size 16MB, PSRAM "OPI" (N16R8), Upload Speed 921600
-
-  Libraries (Tools > Manage Libraries):
-    - Adafruit GFX Library
-    - Adafruit ILI9341
-    - Adafruit SSD1306
-    - Adafruit PN532
-    - Adafruit INA226
-    - Adafruit LSM6DS
-    - Adafruit NeoPixel
-    - Adafruit Unified Sensor
-
-  ------------------------------------------------------------------
-  SAFETY: bench test only. Throttle and the physical brake MUST stay
-  hardwired to the commercial controller. The ESP32 never drives the
-  motor. The brake GPIO here drives the brake LIGHT only. NFC does not
-  immobilize anything by itself - it must cut the controller ignition
-  or a DC contactor in the real build. Do not ride on this firmware.
-  ------------------------------------------------------------------
-*/
 
 // ===================== USER SETTINGS ================================
 #define BOARD_ROLE 1        // 1 = display/handlebar, 2 = VCU/main
