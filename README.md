@@ -4,6 +4,28 @@
 # VoltForge-Apex-12
 A Custom E-scooter with a VCU board that includes safety tools, a buck regulator and anything a scooter needs.
 
+## Required Settings for the Firmware:
+*  TWO Boards, ONE File. Upload the Code twice.
+   1. Set BOARD_ROLE 1 at the code -> flash the HANDLEBAR unit. (ESP32 #1)
+   2. Set BOARD_ROLE 2 at the code -> flash the MAIN/VCU unit. (ESP32 #2)
+#### Select and set the Board:  Tools > Board > esp32 > "ESP32S3 Dev Module"
+    Flash Size 16MB, PSRAM "OPI" (N16R8), Upload Speed 921600 bauds
+## Required Library Setup
+* Go to Libraries (Tools > Manage Libraries):
+    - Adafruit GFX Library
+    - Adafruit ILI9341
+    - Adafruit SSD1306
+    - Adafruit PN532
+    - Adafruit INA226
+    - Adafruit LSM6DS
+    - Adafruit NeoPixel
+    - Adafruit Unified Sensor
+ * SAFETY: bench test only. Throttle and the physical brake MUST stay
+  hardwired to the commercial controller. The ESP32 never drives the
+  motor. The brake GPIO here drives the brake LIGHT only. NFC does not
+  immobilize anything by itself - it must cut the controller ignition
+  or a DC contactor in the real build. Do not ride on this firmware.
+
 ## Why Im Designing/Building This Project?
 I saw a sumptuous E-scooter on  Youtube From a brand called "Mad Max Pro X". I looked up for some parts and designed everything *in my head.* So Now Im building one for Hack Club Forge, Fully Open-Source So Everyone Can build their own. Also, I wanted to solve a problem: Transportation is usually  slow, expensive and boring. With this E-scooter, You can go fast, have fun and fully-charge it at about 6 hours for a ~60km range.
 
