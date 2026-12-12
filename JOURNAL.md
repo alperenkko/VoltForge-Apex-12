@@ -28,3 +28,9 @@ The components, amount, price or purpose may change, I dont  sell the product :/
 
  <img src="Images/BOM_Listview_v1.png" alt="Listview in Vs Code" width="800" /> 
  <img src="Images/BOM_view_v1.png" alt="Codeview in VS Code" width="800" />
+
+
+## Journal #4 on the Voltforge Apex 12, the E-Beast with a custom VCU board. 
+_Time Spent: 3.1h_   Total
+
+Remade the CAD, researched products, made .md files, improved the repository and README file.
