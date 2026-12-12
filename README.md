@@ -6,9 +6,10 @@ I saw a sumptuous E-scooter on  Youtube From a brand called "Will Mason Scooter"
 
 ## Features
 * A 3000w (3kw) BLDC motor with 3 hall sensors
-* 72v 20ah LiFePO₄ Battery For high power and range
+* 72v 30ah LiFePO₄ Battery For high power and range
 * ESP32 Controller for Hardware & Software level Controls
-* 2" TFT SPI screen For Features and dashboard
+* 2" TFT SPI screen For Speedometer and important features
+* 1.8" TFT screen for features
 * Custom VCU (Vehicle-Control-Unit) for adding extra features.
 * Later-Added sensors(battery temperature,current viewer etc.) for more features and safer riding
 * OPtimizes and Upgrades a normal controller for more control, giving you More Customization Over the Vehicle.
@@ -16,10 +17,10 @@ I saw a sumptuous E-scooter on  Youtube From a brand called "Will Mason Scooter"
 
 
 ## Hardware And Body Design
-The Design Was Inspired From the Luxuriest E-Scooter on the market: MAD MAX Pro X.
-The Custom VCU Board Adds More features to a Normal e-bike controller and gives you more control.
-The body/chassis was designed in Fusion to make it look like a normal E-scooter but better.
-The chassis is made from an old Motorcycle that also uses 12-inch wheels. It was completely redesigned except some mechanical parts(suspension,brakes etc.) And welded.
+* The Design Was Inspired From the Luxuriest E-Scooter on the market: MAD MAX Pro X.
+* The Custom VCU Board Adds More features to a Normal e-bike controller and gives you more control.
+* The body/chassis was designed in Fusion to make it look like a normal E-scooter but better.
+* The chassis is made from an old Motorcycle that also uses 12-inch wheels. It was completely redesigned except some mechanical parts(suspension,brakes etc.) And welded.
 
 ## Repository Structure
 
@@ -27,11 +28,11 @@ The chassis is made from an old Motorcycle that also uses 12-inch wheels. It was
 The VCU board was designed by me With the help of AI. AI was used to understand how The vehicle can be better without making it over-complicated.
 ### The VCU board Features
 The board uses a ESP32 Devkitc-1 to upgrade The main Controller.It communicates with a second ESP-32 devboard that is placed at the handlebars. The second ESP features 2 screens for dashboard and info, a NFC module and light control. The main ESP board (s3-N16R8) adds features such as gyroscope, signaling, strobe stop lights, Horn and alarm control, regen and e-brake control for wheelies and more. Its main Purpose is  Adding more features and giving more Customization over the vehicle to the user.
-Has Brake-Controlling(Regen Braking ON/OFF, Brake sensors threshold value etc.)
-Has Its own Light-Ecosystem that allows you to Control The amount of light and the color of it. You can also add Customs animations and effects such as RBG lights and blinking, fading etc.
-Has its own Voltage Regulator: You supply it with a 72v battery and you get Any type of voltage you need! Includes 12v, 5v, 3.3v and if you need, you can add 24 volts or more. Or even a Phone Charger! The only limit is your creativity Since this is all Open-Source. It also supplies itself with that regulated voltage so no need for an extra battery.
-Adds More securtiy: Constantly checks Hall sensors on the motor and the gyroscope to see if the vehicle is moved. If it is, The Horn and Lights Turn on, letting everyone around to know that the vehicle is being stolen. (Can be disabled.) Also adds NFC Lock instead of traditional keys so even straight wiring wont work and only you can open it.
-DashBoard Features: Controls 2 OLED I2C/SPI screens to display info about speed, Battery status(temperature, Current pull, Amount of power remaining.) Light status, Sensor status ( Brake lights, hall sensors etc.) More info can be added by editing and reuploading the Code to the ESP32 board.
+* Has Brake-Controlling(Regen Braking ON/OFF, Brake sensors threshold value etc.)
+* Has Its own Light-Ecosystem that allows you to Control The amount of light and the color of it. You can also add Customs animations and effects such as RBG lights and blinking, fading etc.
+* Has its own Voltage Regulator: You supply it with a 72v battery and you get Any type of voltage you need! Includes 12v, 5v, 3.3v and if you need, you can add 24 volts or more. Or even a Phone Charger! The only limit is your creativity Since this is all Open-Source. It also supplies itself with that regulated voltage so no need for an extra battery.
+* Adds More securtiy: Constantly checks Hall sensors on the motor and the gyroscope to see if the vehicle is moved. If it is, The Horn and Lights Turn on, letting everyone around to know that the vehicle is being stolen. (Can be disabled.) Also adds NFC Lock instead of traditional keys so even straight wiring wont work and only you can open it.
+* DashBoard Features: Controls 2 OLED I2C/SPI screens to display info about speed, Battery status(temperature, Current pull, Amount of power remaining.) Light status, Sensor status ( Brake lights, hall sensors etc.) More info can be added by editing and reuploading the Code to the ESP32 board.
 
 
 ## Schematics
