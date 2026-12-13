@@ -34,3 +34,7 @@ The components, amount, price or purpose may change, I dont  sell the product :/
 _Time Spent: 3.1h_   Total
 
 Remade the CAD, researched products, made .md files, improved the repository and README file.
+
+## Journal #5 on the Voltforge Apex 12, the E-Beast with a custom VCU board. 
+_Time Spent: 1.5h_   Total
+![CAD_unfinished-v1_view](Images/CAD_view_v1.png)
