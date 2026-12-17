@@ -36,5 +36,8 @@ _Time Spent: 3.1h_   Total
 Remade the CAD, researched products, made .md files, improved the repository and README file.
 
 ## Journal #5 on the Voltforge Apex 12, the E-Beast with a custom VCU board. 
-_Time Spent: 1.5h_   Total
+_Time Spent: 3.2h_   Total
+
+Remade the CAD better and more accurate, researched products, remade the BOM with less and only needed components. coming closer to PCB but still cant find a 96v regulator as a main power supply for the 12v rail.
+
 ![CAD_unfinished-v1_view](Images/CAD_view_v1.png)
