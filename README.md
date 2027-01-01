@@ -2,10 +2,10 @@
 **Picture here, dont forget!**
 
 # VoltForge-Apex-12
-A Custom E-scooter with a VCU board that includes safety tools, a buck regulator and anything a scooter needs.
+As the goal, theres also a point that makes this project safer compared to others: **HLSS, Hardware-Level-Secure-System.** While other kits have only a motor, a controller and a battery to make it ride, this Project adds safety and fun features. The Gyroscope Module-**LSM6DS3** Measures acceleration,leaning and direction. When the Scooter/Bike leans too far, it can cut power through a piece of code embedded to the system so it doesnt cause any accidents. INA226 Current module measures Current being pulled, so it can cut power in case of a short circuit and you can also monitor Battery status and more. Some features are Admin-Leveled, Some are member-Leveled so they can do certain things and some are made for just observing such as the resistor dividers. With enough and better coding, this project can be Improved to a level where it can outperform luxury e-vehicles. (unfortunately, I cant code that much and good for now.)
 
 ## Required Settings for the Firmware:
-*  TWO Boards, ONE File. Upload the Code twice.
+*  Two Boards, ONE File. Upload the Code twice.
    1. Set BOARD_ROLE 1 at the code -> flash the HANDLEBAR unit. (ESP32 #1)
    2. Set BOARD_ROLE 2 at the code -> flash the MAIN/VCU unit. (ESP32 #2)
 #### Select and set the Board:  Tools > Board > esp32 > "ESP32S3 Dev Module"
@@ -20,14 +20,10 @@ A Custom E-scooter with a VCU board that includes safety tools, a buck regulator
     - Adafruit LSM6DS
     - Adafruit NeoPixel
     - Adafruit Unified Sensor
- * SAFETY: bench test only. Throttle and the physical brake MUST stay
-  hardwired to the commercial controller. The ESP32 never drives the
-  motor. The brake GPIO here drives the brake LIGHT only. NFC does not
-  immobilize anything by itself - it must cut the controller ignition
-  or a DC contactor in the real build. Do not ride on this firmware.
-
+ * Warning: While testing the firmware, Be sure that there isnt anything plugged that can move like the motor. It might cause accidents, injuries and fire.
+   
 ## Why Im Designing/Building This Project?
-I saw a sumptuous E-scooter on  Youtube From a brand called "Mad Max Pro X". I looked up for some parts and designed everything *in my head.* So Now Im building one for Hack Club Forge, Fully Open-Source So Everyone Can build their own. Also, I wanted to solve a problem: Transportation is usually  slow, expensive and boring. With this E-scooter, You can go fast, have fun and fully-charge it at about 6 hours for a ~60km range.
+While Scrolling through the internet, i came across people designing their own e-vehicles with kits they buy from internet. I thought some and accepted this as a Challenge, but i put a goal for myself: Make it as cheap as you can, make it better and stronger than they do. So here i am, designing PCBs, making schematics and learning to use programs such as Kicad more efficiently.
 
 ## Features
 * 1x 3000w (3kw) BLDC motor with 3 hall sensors
@@ -50,22 +46,23 @@ I saw a sumptuous E-scooter on  Youtube From a brand called "Mad Max Pro X". I l
 ## Repository Structure
 
 ## Custom VCU (PCB & Hardware)
-The VCU board was designed by me With the help of AI. AI was used to understand how The vehicle can be better without making it over-complicated.
+The VCU board was designed in **Kicad** AI was used to understand how The vehicle can be made better without making it over-complicated.
 ### The VCU board Features
-The board uses a ESP32 Devkitc-1 to upgrade The main Controller.It communicates with a second ESP-32 devboard that is placed at the handlebars. The second ESP features 2 screens for dashboard and info, a NFC module and light control. The main ESP board (s3-N16R8) adds features such as gyroscope, signaling, strobe stop lights, Horn and alarm control, regen and e-brake control for wheelies and more. Its main Purpose is  Adding more features and giving more Customization over the vehicle to the user.
-* Has Brake-Controlling(Regen Braking ON/OFF, Brake sensors threshold value etc.)
+The board uses 2x ESP32-S3 Devkitc-1 N16R8 to upgrade The main Controller.They communicate via UART and are placed seperately for entirely different purposes. The main ESP board (s3-N16R8) adds features such as gyroscope, signaling, strobe stop lights, Horn and alarm control and e-brake control for wheelies and more. The second ESP features 2 screens for dashboard and info, a NFC module and light control. Its main Purpose is  Adding more features and giving more Customization over the vehicle to the user.
+* Has Brake-Controlling( Brake sensors threshold value [requires potentiometer-type switches] etc.)
 * Has Its own Light-Ecosystem that allows you to Control The amount of light and the color of it. You can also add Customs animations and effects such as RBG lights and blinking, fading etc.
-* Has its own Voltage Regulator: You supply it with a 72v battery and you get Any type of voltage you need! Includes 12v, 5v, 3.3v and if you need, you can add 24 volts or more. Or even a Phone Charger! The only limit is your creativity Since this is all Open-Source. It also supplies itself with that regulated voltage so no need for an extra battery.
+* Has its own Voltage Regulator: You supply it with a 72v battery and you get Any type of voltage you need! Includes 12v, 5v, 3.3v and if you need. Or even a Phone Charger(I didnt added that one, because i dont think its needed) The only limit is your creativity Since this is an all Open-Source, MIT licensed project. It also supplies itself with that regulated voltage so no need for an extra battery.
 * Adds More securtiy: Constantly checks Hall sensors on the motor and the gyroscope to see if the vehicle is moved. If it is, The Horn and Lights Turn on, letting everyone around to know that the vehicle is being stolen. (Can be disabled.) Also adds NFC Lock instead of traditional keys so even straight wiring wont work and only you can open it.
 * DashBoard Features: Controls 2 OLED I2C/SPI screens (2" and 1.8") to display info about speed, Battery status(temperature, Current pull, Amount of power remaining.) Light status, Sensor status ( Brake lights, hall sensors etc.) More info can be added by editing and reuploading the Code to the ESP32 board.
 
 
 ## Schematics
 The Schematics were designed in **Kicad**.
+You can Find the Schematics in  [/Kicad_Files]
 
 ## PCB Design
 The PCB was designed in **Kicad**.
-
+You can Find the PCB files in  [/Kicad_Files] and  in [PCbs_SEPERATED]
 ## CAD Design
 The CAD design was made in **Fusion360**
-Uses an Old/broken Motorcycle chassis by cutting and rewelding it in a custom geometry that fits everything perfectly.
+The Chassis is made from an old motorcycle Frame that also uses 12-inch wheels. The old frame is cut, reshaped and welded together in a geometry suitable for this project that fits components.
