@@ -1,0 +1,16 @@
+# Copyrighted reference images — local study only, do not publish
+references/mad-max-pro-x/*.jpg
+references/mad-max-pro-x/*.png
+
+# Build / tool caches
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# KiCad local files
+*.kicad_prl
+~*.lck
+*.kicad_bak
+*-backup/
+.history/

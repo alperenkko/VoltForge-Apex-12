@@ -1,0 +1,33 @@
+Item,Part Number / Spec,Qty,Unit Price (TRY),Line Total (TRY),Line Total (USD),Purpose
+MOSFET,"IRLZ44NPBF; 47A 55V TO-220",10,50.9899,611.88,11.90,"12V low-side: horn; brake light; signal light; NFC ignition relay. Drive gates via 74HCT541 at 5V. Never in the 72V main path."
+Optocoupler,"UPC817CG-D04-T; DIP-4",20,3.04089,72.98,1.42,Isolates ESP32 from the 12V brake signal.
+Current shunt,"BVS-M-R0005-1.0; 500uOhm 1% 9W 3920",2,61.5081,147.62,2.87,"In series with battery GND return; INA226 VIN+/- across it with Kelvin wiring. 2 bought, 1 spare."
+Buffer,"74HCT541D; 20SO",5,22.5666,135.40,2.63,"3.3V to 5V level shift: WS2812B data and IRLZ44N gates. HCT inputs accept 3.3V at Vcc=5V."
+Rectifier diode,"1N4007; 1A 1000V DO41",10,0.83297,10.00,0.19,Flyback across relay/ignition coil.
+Schottky diode,"1N5819; 1A 40V DO41",10,1.38413,16.61,0.32,Reverse polarity protection on 12V rail.
+Resistor,"CFR25SJT-26A10K; 10k 1/4W 5%",20,0.49021,11.76,0.23,ADC series resistor + NTC dividers + pull-ups.
+Resistor,"CFR0W4J0101A50; 100 Ohm 1/4W 5%",10,0.51905,6.23,0.12,MOSFET gate resistors.
+Resistor,"CFR25SJT-26A1K; 1k 1/4W 5%",20,0.47579,11.42,0.22,Gate resistors and pull-ups.
+Resistor,"CFR0W4J0332A50; 3.3k 1/4W 5%",10,0.51905,6.23,0.12,General purpose.
+Resistor,"MF0W4FF2201A50; 2.2k 1% 1/4W",10,0.72090,8.65,0.17,Precision filtering.
+Resistor,"CFR01SJ0104A10; 100k 1W 5%",5,1.40222,8.41,0.16,Bleed resistor across bulk capacitor.
+Resistor,"MOR03SJ0104A19; 100k 3W 5%",2,2.80444,6.73,0.13,Spare high-value resistor.
+Resistor,"MF02WFF1003A19 / MFR2WSFTE52-100K; 100k 2W 1% metal film",2,0.08141,7.34,0.14,"Voltage divider HIGH leg. 1% tolerance for accurate SOC."
+Resistor,"MFR2WSFTF52-3K3; 3.3k 2W 1% metal film",100,0.07642,9.17,0.18,"Voltage divider LOW leg. 1% tolerance."
+Resistor,"MFR-50FTF52-10K; 10k 1/2W 1% metal film",200,0.03254,7.81,0.15,"10k series resistor between divider midpoint and ADC for fault protection."
+Pin header,"DS1021-1X40SF11-B; 1x40 2.54mm",5,6.99881,41.99,0.82,Prototype wiring.
+Female header,"L-KLS1-208-1-32-S; 1x32 2.54mm",5,6.87253,41.23,0.80,ESP32 sockets.
+Female header,"L-KLS1-208-2-20-R; 20pin 2x10 2.54mm R/A",5,10.8339,65.00,1.27,Board-to-board mating socket (VCU side).
+Pin header,"DS1022-2X10RF12-B; 20pin 2x10 2.54mm R/A",5,5.72403,34.34,0.67,Mating male header for board-to-board link.
+MLCC,"CL32B104KBFNNNE; 100nF 50V 1210 X7R",22,3.88201,102.48,1.99,IC decoupling.
+MLCC,"CL21B104KBCNNNC; 100nF 50V 0805 X7R",30,0.71960,25.91,0.50,IC decoupling (smaller package).
+Electrolytic,"WB1V108M12025PL; 1000uF 35V",10,15.1866,182.24,3.55,12V rail bulk. Never across 72V pack.
+MLCC,"CC0805JRNPO9BN101; 100pF 50V NP0",20,0.97163,23.32,0.45,Signal filtering.
+Precharge resistor,"HS25 1K J ARCOL; 25W 1kOhm chassis mount",1,162.215,194.66,3.79,"Precharge path. 87.6V/1k = 87.6mA; 7.7W dissipated. Mount on metal."
+Bulk capacitor,"HC2D477M25035HA; 470uF 200V snap-in",1,54.2849,65.14,1.27,"Main 72V rail bulk capacitor. 200V headroom over 87.6V."
+TVS diode,"1.5KE100A-TKS; 1.5kW 85.5V unidirectional DO201",10,10.9947,131.94,2.57,"Pack transient clamp. Standoff above 87.6V (82A version was wrong)."
+Zener,"BZX55C3V0-TAP; 500mW 3.0V DO35",10,1.14777,13.78,0.27,"ADC clamp on ESP32 GPIO5. Cathode to ADC, anode to GND. 3.0V leaves margin below 3.3V ADC max."
+Zener,"1N4728A; 1W 3.3V DO41",5,2.66958,16.02,0.31,"Spare / alternative clamp kept just in case. 3.0V Zener used for ADC."
+SUMMARY,Parts subtotal,,,,39.21,
+SUMMARY,Shipping,,,,5.00,
+SUMMARY,TOTAL,,,,44.21,

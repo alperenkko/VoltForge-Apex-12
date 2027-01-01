@@ -1,0 +1,49 @@
+Category,Item,Specification / Part Number,Qty,Unit Price (USD),Line Total (USD),Source,Status,Notes
+DRIVETRAIN,Hub motor kit,"3000W 90/90-12 BLDC; includes controller; throttle; rear fork",1,343.00,343.00,Trendyol,CONFIRMED,Do NOT add controller or throttle separately.
+BATTERY & CHARGING,LiFePO4 battery pack,"72V 30Ah 24S; BMS included; already assembled",1,540.00,540.00,Trendyol,CONFIRMED,BMS built into pack. No separate BMS and no removable socket.
+BATTERY & CHARGING,Battery charger,"ELECTROLL 72V 10A LiFePO4; 87.6V CV; 24S; CC-CV",1,140.00,140.00,Trendyol,CONFIRMED,Verified listing: explicitly 87.6V / 24S / LiFePO4. Do NOT use generic 84V Li-ion chargers. ~3.5h charge for 30Ah.
+POWER DISTRIBUTION,Main fuse,"100A ANL fuse + holder",1,5.00,5.00,Generic,ESTIMATE,At the battery connector.
+POWER DISTRIBUTION,Precharge switch,"Momentary normally-open switch",1,2.00,2.00,Generic,ESTIMATE,Close first; wait 3-5s; then close contactor.
+DISPLAY & HMI,Key ignition,"Key switch with 2 keys; 12V",1,8.00,8.00,Generic,ESTIMATE,"Physical key in SERIES with NFC-controlled IRLZ44N+relay. Both required to enable controller ignition."
+POWER DISTRIBUTION,TVS diode,"1.5KE100A (100V standoff)",1,1.00,1.00,Generic,ESTIMATE,Across pack after fuse. 82A version conducts at 87.6V full - wrong part.
+POWER DISTRIBUTION,72V to 12V buck,"ZEBBNA CDC-7212-30; 30-100V input; 12V 30A 360W",1,109.00,109.00,Hepsiburada,CONFIRMED,"VERIFIED on product page: 30-100V input covers 87.6V full. 30A handles headlights+horn+lights+bucks+LEDs (est. 19.3A). Local stock, free shipping. hepsiburada.com/zebbna-cdc-7212-30-dc-dc-donusturucu-72v-12v-30a-360w-pm-HBC00009FVED5"
+POWER DISTRIBUTION,12V to 5V buck module,"LM2596 module; 12V->5V 3A",2,2.10,4.20,Generic,CONFIRMED,One for the VCU; one on Board A (handlebar) fed by 12V over the 8-core cable. Set output with multimeter before connecting ESP32.
+POWER DISTRIBUTION,12V fuse kit,"Minimal: 1x 5A and 1x 10A + holders",1,2.00,2.00,Generic,ESTIMATE,Mosfets and resistors handle the rest.
+COMPUTING,ESP32-S3 devboard,"ESP32-S3-N16R8 DevKitC-1",2,13.00,26.00,direnc.net,CONFIRMED,One handlebar unit; one VCU. No spare.
+COMPUTING,3.3V LDO,"AMS1117-3.3; 5V->3.3V 1A SOT-223",1,1.00,1.00,Generic,ESTIMATE,Powers both ST7789 screens from handlebar 5V rail. Add 10uF input+output.
+COMPUTING,Capacitor,"10uF 16V X7R ceramic or tantalum",2,0.20,0.20,Generic,ESTIMATE,AMS1117 input and output stability.
+COMPUTING,Board-to-board cable,"8-core 24AWG spiral 3.7m",1,19.47,19.47,Robotistan,CONFIRMED,"₺1000 at robotistan.com/8-damarli-yayli-spiral-kablo-3-7m-24awg. Pins: 2x 12V, 2x GND, UART TX/RX, KEY_STATE, SPARE, SPARE."
+SENSORS,NFC module,"PN532 with card",1,12.00,12.00,Robocombo,CONFIRMED,Main feature. Cuts contactor coil.
+SENSORS,Temperature sensors,"NTC 10k",10,0.40,4.00,Robolinkmarket,CONFIRMED,Battery; motor; controller.
+SENSORS,Current monitor,"INA226 breakout",1,8.00,8.00,Generic,CONFIRMED,For battery status viewer.
+SENSORS,IMU,"LSM6DS3 gyro + accelerometer",1,8.00,8.00,Robocombo,CONFIRMED,Added back. I2C; lean and motion-triggered alarm.
+DISPLAY & HMI,Main display,"2 inch SPI TFT ILI9341 240x320",2,12.00,24.00,Robolinkmarket,CONFIRMED,Two identical displays.
+DISPLAY & HMI,Buttons,"Triple motorcycle button set",1,17.00,17.00,Trendyol,CONFIRMED,Gear and light control.
+LIGHTING,Addressable LED strip,"WS2812B 5V; 2x 1m strips; 60 LEDs/m",2,9.50,19.00,Trendyol,CONFIRMED,"3.6A full white per strip (7.2A total). Needs dedicated 5V buck per strip + 1000uF at each."
+LIGHTING,LED strip buck,"XL4015 module; 12V->5V 5A",2,2.50,5.00,Generic,CONFIRMED,"One per 1m strip (3.6A each). Set 5.00V with multimeter before connecting LEDs."
+LIGHTING,LED rail fuse,"10A fuse + holder",1,2.00,2.00,Generic,ESTIMATE,On the 12V feed to the two XL4015 LED buck modules.
+LIGHTING,Signal light,"12V signal/indicator light",1,5.00,5.00,Generic,ESTIMATE,Turn signaling.
+LIGHTING,Headlight set,"80W 2-piece with handlebar switch",1,20.00,20.00,Trendyol,CONFIRMED,Riding visibility and alarm flash.
+LIGHTING,Horn,"110dB 12V (2 pack)",1,10.00,10.00,Trendyol,CONFIRMED,Horn and theft alarm.
+PCB,"4-layer PCB","15 boards total: 3 designs x 5 each; over 100x100mm",15,10.00,150.00,Elektromall,CONFIRMED,$150 total covers all 15 boards (3 board designs x 5).
+OZDISAN,Ozdisan components,"check özdisan_BOM.csv file",1,44.21,44.21,Ozdisan,CONFIRMED,"Parts $39.21 + $5 shipping. Includes 25W 1k precharge resistor; 470uF 200V bulk cap; 500uOhm shunt x2; IRLZ44N; PC817; 74HCT541; 2x10 headers; 100k/3.3k/10k 1% resistors; TVS 1.5KE100A; 3.0V + 3.3V Zeners; capacitors."
+CONNECTORS & WIRING,QS8 connector,"Pair male + female; 120A bullet contacts",1,12.00,12.00,Generic,ESTIMATE,Main pack disconnect. Use with precharge resistor before plug-in. Replaces contactor.
+CONNECTORS & WIRING,JST-XH kit,"2-pin and 3-pin",1,3.00,3.00,Generic,ESTIMATE,Sensor wiring connectors.
+CONNECTORS & WIRING,Ring terminals,"M6 and M8 crimp lugs",1,3.00,3.00,Generic,ESTIMATE,Crimped high-current joints.
+CONNECTORS & WIRING,Silicone wire,"8 AWG; 1m black + 1m red",1,12.00,12.00,Generic,CONFIRMED,Pack to QS8 to controller. 8AWG gives margin over 43A.
+CONNECTORS & WIRING,Hook-up wire,"18 AWG 5m",1,3.00,3.00,Generic,ESTIMATE,12V branches.
+CONNECTORS & WIRING,Signal wire,"22 AWG 10m",1,3.00,3.00,Generic,ESTIMATE,I2C; SPI; UART; ADC.
+CONNECTORS & WIRING,Heat shrink,"Assorted",1,3.00,3.00,Generic,ESTIMATE,Insulate joints.
+CONNECTORS & WIRING,Harness supplies,"Zip ties and loom tape",1,2.00,2.00,Generic,ESTIMATE,Vibration-proof harness.
+MECHANICAL & FASTENERS,Bolt kit,"M4/M5/M6 with washers",1,8.00,8.00,Generic,ESTIMATE,Frame and controller mounting.
+MECHANICAL & FASTENERS,Threadlocker,"Loctite 243",1,3.00,3.00,Generic,ESTIMATE,Stops bolts vibrating loose.
+LIGHTING,LED data resistor,"330 Ohm 1/4W",1,0.50,0.50,Generic,ESTIMATE,WS2812B data line.
+DONOR CHASSIS,Frame,"Old motorcycle chassis; cut and rewelded",1,0.00,0.00,Donor,DONOR,"I will buy it from a scrap shop. It will have suspensions, brakes, controlling arms."
+DONOR CHASSIS,Suspension,"Front fork and rear shocks",1,0.00,0.00,Donor,DONOR,Already owned.
+DONOR CHASSIS,Wheels,"12 inch rims",2,0.00,0.00,Donor,DONOR,Matches 90/90-12 motor kit.
+DONOR CHASSIS,Brakes,"Calipers and rotors",1,0.00,0.00,Donor,DONOR,Inspect before use.
+DONOR CHASSIS,Brake switches,"Hydraulic brake light switches",2,0.00,0.00,Donor,DONOR,Front to controller; rear to ESP32.
+DONOR CHASSIS,Handlebar,"With switch housings",1,0.00,0.00,Donor,DONOR,Already owned.
+SUMMARY,Subtotal,"45 line items; see özdisan_BOM.csv for electronics",1,0.00,1581.58,,,
+SUMMARY,Contingency,"Capped at 40 USD",1,0.00,40.00,,,
+SUMMARY,GRAND TOTAL,"Subtotal plus contingency",1,0.00,1621.58,,,

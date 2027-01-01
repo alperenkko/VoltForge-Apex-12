@@ -1,54 +1,104 @@
+/*
+  VoltForge Apex 12 - TEST FIRMWARE (single-file Arduino IDE sketch)
+  =================================================================
+
+  TWO BOARDS, ONE FILE. Flash it twice:
+
+    1. Set BOARD_ROLE 1 below -> flash the HANDLEBAR unit.
+    2. Set BOARD_ROLE 2 below -> flash the MAIN/VCU unit.
+
+  Board:  Tools > Board > esp32 > "ESP32S3 Dev Module"
+          Flash Size 16MB, PSRAM "OPI" (N16R8), Upload Speed 921600
+
+  Libraries (Tools > Manage Libraries):
+    - Adafruit GFX Library
+    - Adafruit ST7735 and ST7789 Library
+    - Adafruit PN532
+    - Adafruit INA226
+    - Adafruit LSM6DS
+    - Adafruit Unified Sensor
+    - Adafruit NeoPixel
+
+  Hardware notes:
+    - TWO 2" ST7789VW SPI screens (240x320) sharing one SPI bus: CS/RE/DC/SDA/SCL/VCC/GND
+      Screen 1: CS 10, RE(RST) 15, DC 14 | Screen 2: CS 22, RE 47, DC 23
+      Shared: MOSI 11, SCK 12 | Both VCC from AMS1117-3.3 (5V in -> 3.3V out)
+    - 12V -> 5V LM2596 modules on both boards; 8-core cable A <-> VCU
+    - Series ignition: key switch AND NFC-controlled IRLZ44N+relay both required
+    - LSM6DS3 IMU: lean and motion-triggered alarm enabled
+    - 12V -> 5V buck module powers both ESP32 boards and the WS2812B strip
+
+  ------------------------------------------------------------------
+  SAFETY: bench test only. Throttle and the physical brake MUST stay
+  hardwired to the commercial controller. The ESP32 never drives the
+  motor. The brake GPIO here drives the brake LIGHT only. NFC does not
+  immobilize anything by itself - it must cut the controller ignition
+  or a DC contactor in the real build. Do not ride on this firmware.
+  ------------------------------------------------------------------
+*/
+
+// ===================== USER SETTINGS ================================
 #define BOARD_ROLE 1        // 1 = display/handlebar, 2 = VCU/main
 #define LINK_TEST_ONLY 0    // 1 = minimal "do the boards talk?" test
 
-//UART link: CROSS TX/RX, shared GND
+// ---- UART link: CROSS TX/RX, share GND -----------------------------
 #define LINK_BAUD      115200
 #define LINK_TX_PIN    17
 #define LINK_RX_PIN    18
 
-// I2C PINS
+// ---- Shared I2C -----------------------------------------------------
 #define I2C_SDA_PIN    8
 #define I2C_SCL_PIN    9
-// TFT SCREEN PINS
+
+// ---- Display unit pins ----------------------------------------------
+// 2" ST7789VW SPI screen #1: pins CS RE DC SDA SCL VCC GND
 #define TFT2_CS_PIN    10
 #define TFT2_DC_PIN    14
-#define TFT2_MOSI_PIN  11
-#define TFT2_MISO_PIN  13
-#define TFT2_SCK_PIN   12
-#define TFT2_RST_PIN   15
-#define TFT2_BL_PIN    16
-
-#define OLED_ADDR      0x3C
-// PN532 NFC
+#define TFT2_MOSI_PIN  11   // SDA
+#define TFT2_SCK_PIN   12   // SCL
+#define TFT2_RST_PIN   15   // RE
+// 2" ST7789VW SPI screen #2 (shares SDA/SCL, own CS/RE/DC)
+#define TFT1_CS_PIN    22
+#define TFT1_DC_PIN    23
+#define TFT1_RST_PIN   47   // RE
+// PN532
 #define PN532_IRQ_PIN  4
 #define PN532_RST_PIN  5
+// Buttons (INPUT_PULLUP, pressed = LOW)
 #define BTN_UP_PIN     6
 #define BTN_DOWN_PIN   7
 #define BTN_MODE_PIN   20
 #define BUZZER_PIN     21
+#define KEY_STATE_PIN  24    // reads key switch state from the 8-core cable (display only)
 
-// VCU pins
+// ---- VCU pins -------------------------------------------------------
 #define LED_PIN        2
 #define NUM_LEDS       60
+// ADC1 pins on ESP32-S3 are GPIO 1..10 only. GPIO 39-41 are NOT ADC.
 #define NTC_BAT_PIN    1
-#define NTC_MOTOR_PIN  39
-#define NTC_CTRL_PIN   40
-#define NTC_SPARE_PIN  41
+#define NTC_MOTOR_PIN  4
+#define NTC_CTRL_PIN   6
+#define NTC_SPARE_PIN  7
+#define VOLT_SENSE_PIN 5        // 100k/3.3k divider -> ADC, max ~2.8V
 #define INA226_ADDR    0x44     // scan first! many boards are 0x40
 #define LSM6DS3_ADDR   0x6B     // scan first! 0x6A is also common
+#define SHUNT_OHMS     0.0005f  // BVS-M-R0005: 500 uOhm external shunt in GND return
+#define SHUNT_MAX_A    100.0f
+#define DIVIDER_RATIO  34.3f    // (100k + 10k series + 3.3k) / 3.3k
 #define HALL_PIN       42
 #define BRAKE_SW_PIN   43
 #define BRAKE_OUT_PIN  44       // brake LIGHT, not motor brake
 #define HORN_OUT_PIN   45
+#define IGNITION_PIN   46    // drives IRLZ44N -> relay in series with key switch
 
-// Calibration
+// ---- Calibration -----------------------------------------------------
 #define WHEEL_CIRCUMFERENCE_M  0.96f   // 12" wheel
 #define PULSES_PER_WHEEL_REV   60.0f   // CALIBRATE this for your motor
 #define BATTERY_CAPACITY_AH    30.0f
 #define PACK_FULL_V            87.6f   // 24S LiFePO4
 #define PACK_EMPTY_V           67.2f
 
-// Timing
+// ---- Timing ----------------------------------------------------------
 #define TELEMETRY_INTERVAL_MS  100
 #define HEARTBEAT_INTERVAL_MS  200
 #define LINK_TIMEOUT_MS        1200
@@ -60,6 +110,16 @@
 #include <Arduino.h>
 #include <Wire.h>
 #include <SPI.h>
+
+// =====================================================================
+// PROTOCOL:  VF,<TYPE>,<f1>,<f2>,...*XX\n
+// XX = XOR of every char between "VF," and "*", uppercase hex.
+//   TEL  VCU->display : seq,speed,volt,current,soc,tBat,tMotor,tCtrl,
+//                       lean,gear,brake,light,alarm,faults
+//   CMD  display->VCU : gear,light,alarm,buzzer
+//   AUTH display->VCU : uidHex,alarm
+//   HB   both ways    : counter
+// =====================================================================
 
 static String vfBuild(const String& type, const String& payload) {
   String core = type + "," + payload;
@@ -88,7 +148,7 @@ static bool vfParse(const String& line, VFFrame& out) {
   uint8_t given = (uint8_t)strtoul(chk.c_str(), nullptr, 16);
   uint8_t calc = 0;
   for (uint16_t i = 0; i < core.length(); i++) calc ^= (uint8_t)core[i];
-  if (given != calc) return false;               
+  if (given != calc) return false;                 // corrupted -> drop
   int comma = core.indexOf(',');
   if (comma < 0) { out.type = core; return true; }
   out.type = core.substring(0, comma);
@@ -174,7 +234,9 @@ static void sendHeartbeat() { link.send("HB", String(txSeq++)); }
 static void noteHeartbeat() { lastPeerHb = millis(); }
 static bool peerAlive() { return (millis() - lastPeerHb) < LINK_TIMEOUT_MS; }
 
+// =====================================================================
 // MODE 0: LINK TEST
+// =====================================================================
 #if LINK_TEST_ONLY
 
 void setup() {
@@ -210,25 +272,26 @@ void loop() {
   }
 }
 
+// =====================================================================
 // ROLE 1: DISPLAY UNIT (handlebar)
+// =====================================================================
 #elif BOARD_ROLE == 1
 
 #include <Adafruit_GFX.h>
-#include <Adafruit_ILI9341.h>
-#include <Adafruit_SSD1306.h>
+#include <Adafruit_ST7789.h>
 #include <Adafruit_PN532.h>
 
-static Adafruit_ILI9341 tft(TFT2_CS_PIN, TFT2_DC_PIN, TFT2_MOSI_PIN,
-                            TFT2_SCK_PIN, TFT2_RST_PIN);
-static Adafruit_SSD1306 oled(128, 64, &Wire, -1);
+// Adafruit_ST7789(CS, DC, RST) uses default hardware SPI (MOSI 11, SCK 12 on S3)
+static Adafruit_ST7789 tft(TFT2_CS_PIN, TFT2_DC_PIN, TFT2_RST_PIN);
+static Adafruit_ST7789 tft1(TFT1_CS_PIN, TFT1_DC_PIN, TFT1_RST_PIN);
 static Adafruit_PN532 nfc(PN532_IRQ_PIN, PN532_RST_PIN);
 
 static Telemetry tel;
 static uint8_t gear = 1, lightMode = 1, alarmArmed = 0, buzzer = 0;
 
 static void drawTft() {
-  tft.fillScreen(ILI9341_BLACK);
-  tft.setTextColor(ILI9341_WHITE);
+  tft.fillScreen(ST77XX_BLACK);
+  tft.setTextColor(ST77XX_WHITE);
   tft.setTextSize(3);
   tft.setCursor(12, 12);
   tft.print(tel.speed, 1);
@@ -253,40 +316,50 @@ static void drawTft() {
   tft.print("ALARM "); tft.print(tel.alarm ? "ARMED" : "off");
   tft.print("   LIGHT "); tft.print(tel.light);
   tft.setCursor(12, 190);
-  if (peerAlive()) { tft.setTextColor(ILI9341_GREEN); tft.print("VCU LINK OK"); }
-  else { tft.setTextColor(ILI9341_RED); tft.print("VCU LINK LOST - FAIL SAFE"); }
+  if (peerAlive()) { tft.setTextColor(ST77XX_GREEN); tft.print("VCU LINK OK"); }
+  else { tft.setTextColor(ST77XX_RED); tft.print("VCU LINK LOST - FAIL SAFE"); }
 }
 
-static void drawOled() {
-  oled.clearDisplay();
-  oled.setTextColor(SSD1306_WHITE);
-  oled.setTextSize(1);
-  oled.setCursor(0, 0);
-  oled.print("SPD "); oled.print(tel.speed, 1); oled.println(" km/h");
-  oled.print("SOC "); oled.print(tel.soc, 0); oled.print("%  ");
-  oled.print(tel.volt, 1); oled.println("V");
-  oled.print("G "); oled.print(tel.gear);
-  oled.print("  BRK "); oled.print(tel.brake ? "ON" : "--");
-  oled.print("  L "); oled.println(tel.light);
-  oled.println(peerAlive() ? "LINK OK" : "LINK LOST");
-  oled.display();
+static void drawTft1() {
+  tft1.fillScreen(ST77XX_BLACK);
+  tft1.setTextColor(ST77XX_WHITE);
+  tft1.setTextSize(2);
+  tft1.setCursor(10, 12);
+  tft1.print("VOLT  "); tft1.print(tel.volt, 1); tft1.print(" V");
+  tft1.setCursor(10, 48);
+  tft1.print("CURR  "); tft1.print(tel.current, 1); tft1.print(" A");
+  tft1.setCursor(10, 84);
+  tft1.print("SOC   "); tft1.print(tel.soc, 0); tft1.print(" %");
+  tft1.setCursor(10, 120);
+  tft1.print("GEAR  "); tft1.print(tel.gear);
+  tft1.setCursor(10, 156);
+  tft1.print("BRAKE "); tft1.print(tel.brake ? "ON" : "off");
+  tft1.setCursor(10, 192);
+  tft1.print("LIGHT "); tft1.print(tel.light);
+  tft1.setTextSize(1);
+  tft1.setCursor(10, 230);
+  tft1.print("TEMP B/M/C: "); tft1.print(tel.tBat, 0);
+  tft1.print("/"); tft1.print(tel.tMotor, 0);
+  tft1.print("/"); tft1.print(tel.tCtrl, 0); tft1.print(" C");
+  tft1.setCursor(10, 248);
+  if (peerAlive()) { tft1.setTextColor(ST77XX_GREEN); tft1.print("VCU LINK OK"); }
+  else { tft1.setTextColor(ST77XX_RED); tft1.print("VCU LINK LOST"); }
 }
 
 void setup() {
   Serial.begin(115200);
   Wire.begin(I2C_SDA_PIN, I2C_SCL_PIN);
   Wire.setClock(400000);
-  SPI.begin(TFT2_SCK_PIN, TFT2_MISO_PIN, TFT2_MOSI_PIN, TFT2_CS_PIN);
+  SPI.begin(TFT2_SCK_PIN, -1, TFT2_MOSI_PIN, TFT2_CS_PIN); // SCL=12, SDA=11, no MISO needed
   link.begin();
 
-  pinMode(TFT2_BL_PIN, OUTPUT);
-  digitalWrite(TFT2_BL_PIN, HIGH);
-  tft.begin();
+  // ST7789VW screens are 240x320; backlight is hardwired to VCC (no BL pin).
+  tft.init(240, 320);
   tft.setRotation(1);
-  tft.fillScreen(ILI9341_BLACK);
-
-  if (!oled.begin(SSD1306_SWITCHCAPVCC, OLED_ADDR))
-    Serial.println("! 1.8in display not found at 0x3C");
+  tft.fillScreen(ST77XX_BLACK);
+  tft1.init(240, 320);
+  tft1.setRotation(1);
+  tft1.fillScreen(ST77XX_BLACK);
 
   pinMode(BTN_UP_PIN, INPUT_PULLUP);
   pinMode(BTN_DOWN_PIN, INPUT_PULLUP);
@@ -348,7 +421,7 @@ void loop() {
   }
 
   static uint32_t tDraw = 0;
-  if (millis() - tDraw > 200) { tDraw = millis(); drawTft(); drawOled(); }
+  if (millis() - tDraw > 200) { tDraw = millis(); drawTft(); drawTft1(); }
 
   static uint32_t tBeep = 0;
   if (buzzer && millis() - tBeep > 60) {
@@ -358,12 +431,15 @@ void loop() {
     digitalWrite(BUZZER_PIN, LOW);
   }
 }
+
+// =====================================================================
 // ROLE 2: VCU (main body)
+// =====================================================================
 #else
 
+#include <Adafruit_INA226.h>
 #include <Adafruit_Sensor.h>
 #include <Adafruit_LSM6DS3.h>
-#include <Adafruit_INA226.h>
 #include <Adafruit_NeoPixel.h>
 
 enum LightMode : uint8_t {
@@ -371,8 +447,8 @@ enum LightMode : uint8_t {
   LIGHT_ALARM = 3, LIGHT_LEFT = 4, LIGHT_RIGHT = 5
 };
 
-static Adafruit_LSM6DS3 lsm;
 static Adafruit_INA226 ina;
+static Adafruit_LSM6DS3 lsm;
 static Adafruit_NeoPixel strip(NUM_LEDS, LED_PIN, NEO_GRB + NEO_KHZ800);
 
 static volatile uint32_t hallPulses = 0;
@@ -399,6 +475,14 @@ static float readNtc(uint8_t pin) {
   if (v <= 0.01f || v >= 3.29f) return -40;
   float r = 10000.0f * v / (3.3f - v);
   return 1.0f / (1.0f / 298.15f + log(r / 10000.0f) / 3950.0f) - 273.15f;
+}
+
+// Pack voltage via 100k/3.3k divider. Averages 16 samples.
+// 87.6 V -> ~2.80 V at the ADC, well under the 3.3 V limit.
+static float readPackVoltage() {
+  uint32_t sum = 0;
+  for (uint8_t i = 0; i < 16; i++) sum += analogReadMilliVolts(VOLT_SENSE_PIN);
+  return (sum / 16.0f) / 1000.0f * DIVIDER_RATIO;
 }
 
 static void updateLights(uint32_t now) {
@@ -437,11 +521,14 @@ void setup() {
   pinMode(NTC_MOTOR_PIN, INPUT);
   pinMode(NTC_CTRL_PIN, INPUT);
   pinMode(NTC_SPARE_PIN, INPUT);
+  pinMode(VOLT_SENSE_PIN, INPUT);
   pinMode(BRAKE_SW_PIN, INPUT_PULLUP);
   pinMode(BRAKE_OUT_PIN, OUTPUT);
   pinMode(HORN_OUT_PIN, OUTPUT);
+  pinMode(IGNITION_PIN, OUTPUT);
   digitalWrite(BRAKE_OUT_PIN, LOW);
   digitalWrite(HORN_OUT_PIN, LOW);
+  digitalWrite(IGNITION_PIN, LOW);  // relay open at boot: requires NFC unlock
 
   attachInterrupt(digitalPinToInterrupt(HALL_PIN), onHall, RISING);
 
@@ -451,10 +538,14 @@ void setup() {
 
   if (!ina.begin(INA226_ADDR, &Wire)) Serial.println("! INA226 not found");
   else {
-    ina.setShunt(0.001f, 100.0f); 
-    socPct = socFromVoltage(ina.getBusVoltage());
+    // External 500 uOhm shunt is in series with the battery GND return.
+    // INA226 VIN+/- are across the shunt. Vbus is NOT connected to 72 V.
+    ina.setShunt(SHUNT_OHMS, SHUNT_MAX_A);
   }
   if (!lsm.begin()) Serial.println("! LSM6DS3 not found");
+
+  // Initial SOC estimate from the divider (safe at boot, before any current flows).
+  socPct = socFromVoltage(readPackVoltage());
 
   Serial.println("VCU ready");
 }
@@ -483,10 +574,12 @@ void loop() {
     }
   }
 
+  // FAIL SAFE: link lost -> legal static lights, alarm off.
+  // Brake light still follows the physical switch.
   if (!peerAlive()) { lightMode = LIGHT_STATIC; alarmArmed = 0; }
 
   brakeNow = (digitalRead(BRAKE_SW_PIN) == LOW);
-  float volt = ina.getBusVoltage();
+  float volt = readPackVoltage();          // divider on GPIO5, NOT INA226 Vbus
   float current = ina.getCurrent() / 1000.0f;
   float tBat = readNtc(NTC_BAT_PIN);
   float tMotor = readNtc(NTC_MOTOR_PIN);
@@ -520,6 +613,10 @@ void loop() {
   bool motion = fabs(accel.acceleration.x) > 1.5f ||
                 fabs(accel.acceleration.y) > 1.5f;
   digitalWrite(HORN_OUT_PIN, (alarmArmed && motion) ? HIGH : LOW);
+
+  // Series ignition: key is hardwired to the controller; NFC closes this relay.
+  // Relay is energised only when unlocked AND link is alive (fail-safe).
+  digitalWrite(IGNITION_PIN, (!alarmArmed && peerAlive()) ? HIGH : LOW);
   updateLights(now);
 
   uint16_t faults = 0;

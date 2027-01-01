@@ -1,0 +1,96 @@
+Category,Item,Specification / Part Number,Qty,Unit Price (USD),Line Total (USD),Source,Notes
+DRIVETRAIN,Hub motor kit,"3000W 90/90-12 BLDC; includes driver; throttle; connectors; rear fork",1,343.00,343.00,Trendyol,Main drive. Verify controller supports regen or drop regen feature.
+DRIVETRAIN,Torque arms,"Steel; 12 mm axle; pair",2,6.00,12.00,Generic,CRITICAL: prevents hub axle spinning out of dropouts.
+BATTERY & CHARGING,LiFePO4 battery pack,"72V 30Ah 24S; BMS >=80A continuous with LV cutoff",1,540.00,540.00,Trendyol,Confirm series count and BMS current rating before ordering.
+BATTERY & CHARGING,Battery charger,"72V 5A LiFePO4 24S CC-CV (87.6V CV)",1,40.00,40.00,Trendyol,A 20S Li-ion 84V charger will undercharge or damage the pack.
+BATTERY & CHARGING,Charging socket,"Panel mount DC charging port",1,4.00,4.00,Generic,Match charger connector.
+BATTERY & CHARGING,Battery enclosure,"Fire-resistant metal box with padding",1,15.00,15.00,Generic,From SAFETY.md: metal casing; prevent dents and sharp objects.
+POWER DISTRIBUTION,DC contactor,"12V DC coil; >=100A DC contacts; >=100V DC; NO",1,35.00,35.00,"Search: DC kontaktor 100A 12V / EV contactor",Main pack disconnect. Do NOT replace with the IRLZ44N.
+POWER DISTRIBUTION,Main fuse,"100A ANL fuse + holder",1,12.00,12.00,Generic,Must sit at the battery connector.
+POWER DISTRIBUTION,Spare main fuses,"100A ANL",2,3.00,6.00,Generic,Always carry spares.
+POWER DISTRIBUTION,Precharge resistor,"HS25 1K J ARCOL; 25W 1kOhm wirewound chassis mount",1,3.78,3.78,Ozdisan,"87.6V / 1k = 87.6mA; 7.7W dissipated. 25W is ample. Mount on metal chassis."
+POWER DISTRIBUTION,Precharge switch,"Momentary NO switch or small MOSFET",1,3.00,3.00,Generic,Close before contactor; wait 3-5 s. NOT YET BOUGHT.
+POWER DISTRIBUTION,Kill switch,"Latching E-stop; NC; 12V rated",1,8.00,8.00,Generic,In series with contactor coil ground. Works even if firmware hangs. NOT YET BOUGHT.
+POWER DISTRIBUTION,TVS diode,"1.5KE82A transient clamp",1,2.00,2.00,Generic,Across pack after the fuse. The 1N4007 and 1N5819 in cart are NOT TVS. NOT YET BOUGHT.
+POWER DISTRIBUTION,Bulk capacitor,"HC2D477M25035HA; 470uF 200V snap-in",1,1.27,1.27,Ozdisan,Main 72V rail bulk cap. 200V gives safe headroom over 87.6V.
+POWER DISTRIBUTION,Optional bulk caps,"1000uF 100V; 470uF 100V; 2200uF 100V",3,1.05,3.15,Ozdisan,100V is marginal at 87.6V plus switching transients. Use the 200V part instead.
+POWER DISTRIBUTION,Bleed resistor,"100 kOhm 1W or 3W",1,0.16,0.16,Ozdisan,Across the bulk cap so it discharges when powered off.
+POWER DISTRIBUTION,72V to 12V buck,"10A DC-DC step-down",1,15.00,15.00,Trendyol,Feeds lights; horn; alarm; and the 5V bucks.
+POWER DISTRIBUTION,12V to 5V buck,"TPS54302DDCR; 3A; max 28V input",10,1.05,10.50,Ozdisan,28V MAX. Feed from 12V rail. 2 used; 8 spare.
+POWER DISTRIBUTION,12V fuses,"3A x2; 5A x2; 10A x1 + holders",5,1.60,8.00,Generic,Protect every 12V branch.
+POWER DISTRIBUTION,Schottky diode,"1N5819 1A 40V",5,0.03,0.16,Ozdisan,Reverse polarity protection on 12V only.
+POWER DISTRIBUTION,MLCC decoupling,"100nF 50V 1210 X7R",51,0.09,4.84,Ozdisan,One per IC close to VDD pin.
+POWER DISTRIBUTION,Electrolytic bulk 12V,"1000uF 35V",20,0.35,7.09,Ozdisan,12V RAIL ONLY. Never across the 72V pack.
+POWER DISTRIBUTION,MLCC small,"100pF 50V NP0",20,0.02,0.45,Ozdisan,Filtering.
+LOGIC & MOSFETS,N-MOSFET,"IRLZ44N 47A 55V TO-220",10,1.19,11.90,Ozdisan,Logic level. 12V low-side switching ONLY. Vds 55V < 87.6V pack.
+LOGIC & MOSFETS,N-MOSFET high voltage,"100V+ e.g. IRF540N",1,6.00,6.00,Generic,Only with a gate driver; never bare from 3.3V GPIO.
+LOGIC & MOSFETS,Gate driver,"TC4427A dual MOSFET driver",1,3.00,3.00,Generic,Converts 3.3V logic to 12V gate drive.
+LOGIC & MOSFETS,Optocoupler,"PC817 DIP-4",20,0.07,1.42,Ozdisan,Isolate ESP32 from 12V brake/ignition signals.
+LOGIC & MOSFETS,Analog switch,"CD4066 quad bilateral switch SOP-14",10,0.54,5.36,Ozdisan,Power from 3.3V so ESP32 control pins register HIGH. Signals 0-3.3V only.
+LOGIC & MOSFETS,Buffer,"74HCT541 non-inverting 5.5V",10,0.53,5.27,Ozdisan,3.3V to 5V level shift for WS2815 data.
+COMPUTING,ESP32-S3 devboard,"ESP32-S3-N16R8 DevKitC-1",3,13.00,39.00,direnc.net,2 used (display + VCU); 1 spare.
+SENSORS,NFC module,"PN532 with card",1,12.00,12.00,Robocombo,Must ultimately cut contactor coil; not just a software flag.
+SENSORS,IMU,"LSM6DS3 gyro + accelerometer",1,8.00,8.00,Robocombo,"I2C 0x6B or 0x6A - scan first."
+SENSORS,Temperature sensors,"NTC 10k",20,0.40,8.00,Robolinkmarket,Battery; motor; controller; spare channels.
+SENSORS,Current monitor,"INA226 breakout",1,8.00,8.00,Generic,Remove onboard shunt. VIN+/- across external shunt only.
+SENSORS,Current shunt,"BVS-M-R0005 500 uOhm 1% 9W",1,1.44,1.44,Ozdisan,In series with battery GND return. Kelvin sense wiring.
+SENSORS,Divider high leg,"100 kOhm 1W",1,0.16,0.16,Ozdisan,Voltage viewer with 3.3k low leg.
+SENSORS,Divider low leg,"3.3 kOhm 1%",1,0.01,0.01,Ozdisan,87.6V -> 2.8V at ADC. x31.3 in firmware.
+SENSORS,Divider filter cap,"100 nF 50V",1,0.09,0.09,Ozdisan,Across the 3.3k leg.
+SENSORS,ADC protection,"5.1V Zener",1,1.00,1.00,Generic,Clamp the ADC input.
+SENSORS,Brake switches,"Motorcycle hydraulic brake light switches",2,0.00,0.00,Donor chassis,Front to controller directly; rear to ESP32 GPIO 43.
+DISPLAY & HMI,Main display,"2 inch SPI TFT ILI9341 240x320",1,12.00,12.00,Robolinkmarket,Speedometer and dashboard.
+DISPLAY & HMI,Secondary display,"1.8 inch I2C TFT",1,12.00,12.00,Generic,Confirmed as second screen in README.
+DISPLAY & HMI,Buttons,"Triple motorcycle button set",1,17.00,17.00,Trendyol,Gear and light control.
+DISPLAY & HMI,Buzzer,"Active 5V buzzer",1,3.00,3.00,Generic,Feedback for gear changes and NFC.
+DISPLAY & HMI,Board-to-board cable,"4-core 24AWG spiral cable 2.5m",1,8.00,8.00,Robotistan,TX; RX; GND; optional 5V. Use CAN/RS485 for final build.
+LIGHTING,Addressable LED strip,"WS2815 12V 120 LED/m",3,18.00,54.00,Trendyol,Light ecosystem; strobe and stop light.
+LIGHTING,Headlight set,"80W 2-piece with handlebar switch",1,20.00,20.00,Trendyol,Also used for thief alarm.
+LIGHTING,Horn,"110dB 12V (2 pack)",1,10.00,10.00,Trendyol,Horn and alarm.
+LIGHTING,LED data resistor,"330 Ohm 1/4W",10,0.10,1.00,Generic,Use instead of the 100 Ohm in cart.
+RESISTORS (CART),Carbon resistor,"10 kOhm 1/4W 5%",20,0.01,0.23,Ozdisan,NTC dividers and pull-ups.
+RESISTORS (CART),Carbon resistor,"100 Ohm 1/4W 5%",10,0.01,0.12,Ozdisan,MOSFET gate resistors.
+RESISTORS (CART),Carbon resistor,"1 kOhm 1/4W 5%",20,0.01,0.22,Ozdisan,Pull-ups and gate resistors.
+RESISTORS (CART),Carbon resistor,"2.2 kOhm 1%",10,0.02,0.17,Ozdisan,Precision filtering.
+RESISTORS (CART),Metal oxide resistor,"100 kOhm 3W",2,0.07,0.13,Ozdisan,Not a precharge part.
+HEADERS (CART),Pin header,"1x40 2.54mm",5,0.82,4.10,Ozdisan,Proto wiring.
+HEADERS (CART),Female header,"1x32 and 1x34 2.54mm",2,0.19,0.38,Ozdisan,ESP32 sockets.
+HEADERS (CART),Female header,"1x40 2.54mm",2,0.34,0.69,Ozdisan,ESP32 sockets.
+CONNECTORS & WIRING,XT90 connector,"Pair male + female",2,3.00,6.00,Generic,Battery and motor high-current joints.
+CONNECTORS & WIRING,JST-XH kit,"2-pin and 3-pin sets",1,8.00,8.00,Generic,Sensor wiring.
+CONNECTORS & WIRING,Ring terminals,"Assorted M6 and M8 crimp lugs",1,8.00,8.00,Generic,Do not solder high-current joints.
+CONNECTORS & WIRING,Silicone wire,"10 AWG red/black 2m",1,12.00,12.00,Generic,Battery to contactor to controller.
+CONNECTORS & WIRING,Hook-up wire,"18 AWG 5m",1,6.00,6.00,Generic,12V branches.
+CONNECTORS & WIRING,Signal wire,"22 AWG 10m",1,5.00,5.00,Generic,I2C; SPI; UART; ADC.
+CONNECTORS & WIRING,Jumper wires,"Dupont male/female kit",1,5.00,5.00,Generic,Prototyping.
+CONNECTORS & WIRING,Heat shrink,"Assorted 2m + large battery tube",1,8.00,8.00,Generic,Insulate every joint.
+CONNECTORS & WIRING,Harness supplies,"Zip ties; loom tape; clips",1,6.00,6.00,Generic,Secure wiring against vibration.
+CONNECTORS & WIRING,Cable glands,"PG7 or PG9",4,1.00,4.00,Generic,Enclosure entry sealing.
+CONNECTORS & WIRING,Electrical tape,"PVC insulating tape",2,2.00,4.00,Generic,Emergency insulation.
+CONNECTORS & WIRING,Ferrite rings,"Clip-on EMI suppressors",2,2.00,4.00,Generic,Noise on long sensor cables.
+MECHANICAL & FASTENERS,Bolt and nut kit,"M4/M5/M6 stainless with washers",1,15.00,15.00,Generic,Frame; controller; display mounting.
+MECHANICAL & FASTENERS,Threadlocker,"Loctite 243 medium strength",1,6.00,6.00,Generic,Vibration loosening is a real failure mode.
+MECHANICAL & FASTENERS,Bracket stock,"Aluminium sheet and angle",1,12.00,12.00,Generic,Controller and battery mounts.
+MECHANICAL & FASTENERS,3D printing filament,"PETG 1kg",1,15.00,15.00,Generic,Custom brackets and covers.
+MECHANICAL & FASTENERS,Welding consumables,"Rod and gas for frame work",1,10.00,10.00,Generic,Only if you weld yourself. Prefer a professional welder.
+PCB,"4-layer PCB","5 boards; local shop",5,50.00,250.00,Elektromall,VERIFY whether $50 is per board or for all five. If lot price; set unit to $10.
+TOOLS & CONSUMABLES,Solder supplies,"Solder; flux; desolder wick",1,10.00,10.00,Generic,Assembly.
+TOOLS & CONSUMABLES,Contact cleaner,"PCB and connector cleaner",1,5.00,5.00,Generic,Maintenance.
+SPARES,Spare buck converter,"72V to 12V 10A",1,12.00,12.00,Trendyol,You will likely blow one during testing.
+SPARES,Brake pads,"Matching donor calipers",1,15.00,15.00,Generic,Consumable.
+SPARES,Inner tube,"12 inch",1,8.00,8.00,Generic,Flat happens.
+SPARES,Spare tire,"12 inch tubeless",1,20.00,20.00,Generic,Long lead time otherwise.
+SPARES,Spare LED strip,"WS2815 1m",1,18.00,18.00,Trendyol,Damaged segments are common.
+DONOR CHASSIS,Frame,"Old motorcycle chassis; cut and rewelded",1,0.00,0.00,Donor,Already owned.
+DONOR CHASSIS,Front suspension,"Fork and shocks",1,0.00,0.00,Donor,Already owned.
+DONOR CHASSIS,Rear suspension,"Shocks",1,0.00,0.00,Donor,Already owned.
+DONOR CHASSIS,Wheels,"12 inch rims",2,0.00,0.00,Donor,Matches 90/90-12 motor kit.
+DONOR CHASSIS,Brakes,"Calipers and 220mm rotors",1,0.00,0.00,Donor,Inspect pads and fluid.
+DONOR CHASSIS,Handlebar,"With switch housings",1,0.00,0.00,Donor,Already owned.
+PPE,Helmet,"Full face",1,25.00,25.00,Generic,Non-negotiable for a 3kW build.
+PPE,Gloves,"Mechanic or riding",1,8.00,8.00,Generic,Required for welding and riding.
+PPE,Joint protection,"Knee and elbow pads",1,12.00,12.00,Generic,Required for testing.
+PPE,Fire extinguisher,"ABC for charging area",1,20.00,20.00,Generic,LiFePO4 is safer but not fireproof.
+SUMMARY,Subtotal,"92 line items above",1,0.00,1865.09,,
+SUMMARY,Contingency,"12% of subtotal",1,0.00,223.81,,
+SUMMARY,GRAND TOTAL,"Subtotal plus contingency",1,0.00,2088.90,,
