@@ -1,4 +1,0 @@
-(fp_lib_table
-  (version 7)
-  (lib (name "ESP32") (descr "") (type KiCad) (uri "${KIPRJMOD}/ESP32-S3-DEVKITC-1-N16R8V/XCVR_ESP32-S3-DEVKITC-1-N16R8V.kicad_mod") (options "") (plugin ""))
-)
