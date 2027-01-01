@@ -44,6 +44,14 @@ While Scrolling through the internet, i came across people designing their own e
 * The chassis is will be built from an old Motorcycle that also uses 12-inch wheels. It was completely redesigned except some mechanical parts(suspension,brakes etc.) And welded.
 
 ## Repository Structure
+VoltForge-Apex-12
+|_BOM Files- The BOM files that include Full components list for the PCB and all other components for the build with links and cost.
+|_Firmware- The folder that includes .ino Firmware file for both of the ESP32 boards. Is currently untested and unsafe, be careful with it.
+|_Images- The folder that includes all images of the Repository. Includes PCB and schematics, CAD model, 3d files images.
+|_Kicad_Files- Includes .kicad_sch, .kicad_pcb and .kicad_pro and gerber files.
+|_PCBs_SEPERATED- Includes Board A,B1 and B2 as seperate .kicad_pcb files. only needed for manufacturing.
+|_docs- Some .md files that are important and should be readen.
+
 
 ## Custom VCU (PCB & Hardware)
 The VCU board was designed in **Kicad** AI was used to understand how The vehicle can be made better without making it over-complicated.
